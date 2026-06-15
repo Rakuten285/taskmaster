@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom styles */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-bold py-2 px-4 rounded transition duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-200 hover:bg-secondary-300 text-secondary-800 font-bold py-2 px-4 rounded transition duration-300;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6;
+  }
+  
+  .form-input {
+    @apply w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary-500;
+  }
+}
+
+/* Task warehouse panel transition animation */
+.repository-panel {
+  transition: width 0.3s ease-in-out;
+}
+
+/* Ensure content transitions smoothly when resizing */
+.repository-panel > * {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Filter related styles */
+.filter-tag {
+  @apply inline-flex items-center text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800;
+}
+
+.filter-tag button {
+  @apply ml-1 text-amber-600 hover:text-amber-800;
+}
+
+.filter-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.filter-panel.open {
+  max-height: 500px;
+  transition: max-height 0.5s ease-in;
+}
+
+/* Filter Icon Animation */
+.filter-icon {
+  @apply text-gray-400 transition-all duration-300;
+}
+
+.filter-icon:hover, .filter-icon.active {
+  @apply text-amber-500 transform scale-110;
+}
+
+/* Transition Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Task card style */
+.task-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: #f8f0ff;
+  border: 1px solid #e0d5f5;
+  border-radius: 0.75rem;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(123, 92, 214, 0.1), 0 4px 6px -2px rgba(123, 92, 214, 0.05);
+  border-color: #c8b4ee;
+}
+
+/* Locking card slot style */
+.slot-locked {
+  background-color: #f0ebfa;
+  border: 1px dashed #d1c4e9;
+}
+
+/* Create a task slot style */
+.create-task-slot {
+  background-color: #f5f0ff;
+  border: 1px dashed #d4c5f9;
+}
+
+.create-task-slot:hover {
+  background-color: #ede7f8;
+  border-color: #b39ddb;
+}
+
+/* Custom scroll bar style */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #c5c5c5;
+  border-radius: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* Dialog content scrolling style */
+.dialog-content {
+  max-height: 85vh;
+  overflow-y: auto;
+}
